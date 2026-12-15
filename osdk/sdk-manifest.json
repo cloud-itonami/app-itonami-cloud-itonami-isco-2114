@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-211-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2114",
+  "ontologySha256": "b2d757efe29c2f568d64903197692faccd3da9fa380d4eb36d4446745cde2ac8",
+  "ontologyMetadataSha256": "c28241dd0280c6ec28df8b96bebb9018c24fba89dd15956424ae8c1653ed5210",
+  "sdkTreeSha256": "17c1d6bc899dd32e8e392faa061f25dbb8632b40f43876bcf17602b7eec8dbbe",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a57b06f42c97f36fb4c048ab74ac016340f7b593fa2b52986dba7b0806db6b8f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d4dafa1f69828411acc8087664c75bb674a7aba7214840130fce8068294b5265"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0027a032bf263d516d0ea65c9b77308514651e24bb05040fa4994e6210ab99e8"
+    },
+    {
+      "path": "sdk/ontology/actions/approveSurveyProposal.ts",
+      "sha256": "057b1441985212349398b6c30219630f8fa407326915e78ffb4ef9b52911f70a"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateSafetyCriticalDecision.ts",
+      "sha256": "9beeb758143794d7524c3a42ba6e4d709b5dfc219b8f3ae7f95fc2ec85072f75"
+    },
+    {
+      "path": "sdk/ontology/actions/flagGeologicalAnomaly.ts",
+      "sha256": "50e05fac7c62b11ef4e61ae8211fd338adc165a8bac2a7a4ebe5cc816ece647b"
+    },
+    {
+      "path": "sdk/ontology/actions/fulfillEquipmentRequest.ts",
+      "sha256": "389c68b897a2ebe6f845b9684b81327c016abff4c7880eadce3823641a7c56e3"
+    },
+    {
+      "path": "sdk/ontology/actions/submitReportForReview.ts",
+      "sha256": "ee85bb78cf674ed0a3656f45d12478bbf9fafc5c4935176416d615791923f262"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyMeasurementCalibration.ts",
+      "sha256": "8ecdc443529e6b84e59444ee85e3c157967b3d8aff13ff200ab622dbc704e485"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1958b1b2003772bbc3fd1b0bda122815b3666f5f57ec12e2908da1241b405940"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2d78fe577e33341a9ed4ba7d8d558e323dd80388d1155bf009e8a85793a4c772"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldReportDraft.ts",
+      "sha256": "2d49b3f31e9427e199b2d23444dda419d566d2ad52c71bcea54aaae92697cf79"
+    },
+    {
+      "path": "sdk/ontology/objects/GeologicalAnomaly.ts",
+      "sha256": "13bfd6aca693a8c27fa56cd5b789a8156339ca1a1e8ccec3d1024b2e7c0554da"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "abea77f246334812d05e3a8fb5fe8acd30282e591dd5a59701f5105e9243f08b"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicalMeasurement.ts",
+      "sha256": "6267037fa584e9562ae22884d505f951d959d8a163cec778af28eeeb1dbe946c"
+    },
+    {
+      "path": "sdk/ontology/objects/SurveyEquipmentRequest.ts",
+      "sha256": "8fecbd0dc26eea0e5efa27cfe542aca2bb1ed00255b443643cf4fdcf2c20313c"
+    },
+    {
+      "path": "sdk/ontology/objects/SurveyProposal.ts",
+      "sha256": "b6358787cc030d5eb2f8f9a26a3cf922beed07999997e71eb3dac85361fd6602"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
