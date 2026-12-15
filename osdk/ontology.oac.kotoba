@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2114
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.geologysurveysupport.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2114")
+  (:iri-base "https://itonami.cloud/ns/geology-survey-support#")
+
+  (class :geology-survey-support/SurveyProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:geology-survey-support/DomainGovernedArtifact])
+    (:primary-key :geology-survey-support/proposalId)
+    (:required [:geology-survey-support/proposalId :geology-survey-support/proposalTitle :geology-survey-support/analysisType :geology-survey-support/proposedPipeline :geology-survey-support/urgencyLevel :geology-survey-support/isApproved :geology-survey-support/decisionId])
+    (:invariant "The advisor must never directly dispatch hardware or approve safety-critical actions; all proposals require governor approval before executi")
+    (:meaning "Autonomous agent that proposes survey operations, drafts reports, and requests equipment under governor gating."))
+
+  (class :geology-survey-support/GeologicalAnomaly
+    (:extends [:kotoba/Resource])
+    (:implements [:geology-survey-support/DomainGovernedArtifact])
+    (:primary-key :geology-survey-support/anomalyId)
+    (:required [:geology-survey-support/anomalyId :geology-survey-support/anomalyType :geology-survey-support/severityScore :geology-survey-support/locationCoordinates :geology-survey-support/detectionMethod :geology-survey-support/detectedAt :geology-survey-support/requiresHazardReview :geology-survey-support/proposalId :geology-survey-support/measurementId])
+    (:invariant "The governor never dispatches hardware itself; :high and :safety-critical actions such as hazard flagging always require human-in-the-loop e")
+    (:meaning "Independent governance layer that enforces geological safety, reviews anomaly escalations, and gates all high-severity actions."))
+
+  (class :geology-survey-support/SurveyEquipmentRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:geology-survey-support/DomainGovernedArtifact])
+    (:primary-key :geology-survey-support/requestId)
+    (:required [:geology-survey-support/requestId :geology-survey-support/equipmentCategory :geology-survey-support/requestedQuantity :geology-survey-support/deploymentSite :geology-survey-support/requestedByProposalId :geology-survey-support/isFulfilled :geology-survey-support/requestedAt :geology-survey-support/proposalId])
+    (:invariant "Any anomaly with severityScore >= 0.7 or requiring hazard review must be escalated to human review before any automated follow-up action.")
+    (:meaning "Policy governing when geological anomalies trigger mandatory human review based on severity thresholds and detection methods."))
+
+  (class :geology-survey-support/FieldReportDraft
+    (:extends [:kotoba/Resource])
+    (:implements [:geology-survey-support/DomainGovernedArtifact])
+    (:primary-key :geology-survey-support/reportId)
+    (:required [:geology-survey-support/reportId :geology-survey-support/reportTitle :geology-survey-support/reportContent :geology-survey-support/dataSourcesReferenced :geology-survey-support/wordCount :geology-survey-support/reviewStatus :geology-survey-support/draftedAt :geology-survey-support/proposalId])
+    (:invariant "Uncalibrated measurements must not be used as evidence for anomaly flagging or governor safety assessments.")
+    (:meaning "Validation layer ensuring physical measurements are calibrated and trustworthy before contributing to anomaly detection."))
+
+  (class :geology-survey-support/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:geology-survey-support/DomainGovernedArtifact])
+    (:primary-key :geology-survey-support/decisionId)
+    (:required [:geology-survey-support/decisionId :geology-survey-support/decisionOutcome :geology-survey-support/safetyAssessment :geology-survey-support/targetArtifactType :geology-survey-support/targetArtifactId :geology-survey-support/decidedAt :geology-survey-support/isSafetyCritical])
+    (:invariant "No field report may be finalized without passing through the governor review gate and receiving explicit human approval.")
+    (:meaning "Governance checkpoint ensuring field report drafts undergo governor review and human sign-off before finalization."))
+
+  (class :geology-survey-support/PhysicalMeasurement
+    (:extends [:kotoba/Resource])
+    (:implements [:geology-survey-support/DomainGovernedArtifact])
+    (:primary-key :geology-survey-support/measurementId)
+    (:required [:geology-survey-support/measurementId :geology-survey-support/measuredValue :geology-survey-support/measurementUnit :geology-survey-support/sensorType :geology-survey-support/surveySiteId :geology-survey-support/measuredAt :geology-survey-support/isCalibrated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded physical measurement or sensor reading from geological survey instrumentation, used as evidence for anomaly detection and governor safety assessment."))
+
+  (relation :geology-survey-support/proposalTriggersAnomaly
+    (:from :geology-survey-support/SurveyProposal)
+    (:to :geology-survey-support/GeologicalAnomaly)
+    (:foreign-key :geology-survey-support/proposalId))
+
+  (relation :geology-survey-support/proposalRequiresEquipment
+    (:from :geology-survey-support/SurveyProposal)
+    (:to :geology-survey-support/SurveyEquipmentRequest)
+    (:foreign-key :geology-survey-support/proposalId))
+
+  (relation :geology-survey-support/proposalProducesReport
+    (:from :geology-survey-support/SurveyProposal)
+    (:to :geology-survey-support/FieldReportDraft)
+    (:foreign-key :geology-survey-support/proposalId))
+
+  (relation :geology-survey-support/governorDecidesOnArtifact
+    (:from :geology-survey-support/GovernorDecision)
+    (:to :geology-survey-support/SurveyProposal)
+    (:foreign-key :geology-survey-support/decisionId))
+
+  (relation :geology-survey-support/measurementSupportsAnomaly
+    (:from :geology-survey-support/PhysicalMeasurement)
+    (:to :geology-survey-support/GeologicalAnomaly)
+    (:foreign-key :geology-survey-support/measurementId))
+
+  (action :geology-survey-support/approve-survey-proposal
+    (:target :geology-survey-support/SurveyProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a survey proposal after governor safety review, enabling execution of the proposed analysis pipeline."))
+
+  (action :geology-survey-support/flag-geological-anomaly
+    (:target :geology-survey-support/GeologicalAnomaly)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a detected geological anomaly as requiring human-in-the-loop hazard review and escalation."))
+
+  (action :geology-survey-support/fulfill-equipment-request
+    (:target :geology-survey-support/SurveyEquipmentRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an equipment request as fulfilled after allocation and deployment verification."))
+
+  (action :geology-survey-support/submit-report-for-review
+    (:target :geology-survey-support/FieldReportDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a field report draft for governor review and human sign-off before finalization."))
+
+  (action :geology-survey-support/escalate-safety-critical-decision
+    (:target :geology-survey-support/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates a governor decision involving safety-critical geological findings to mandatory human review."))
+
+  (action :geology-survey-support/verify-measurement-calibration
+    (:target :geology-survey-support/PhysicalMeasurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies that a physical measurement has passed calibration checks and is fit for anomaly analysis."))
+
+)
