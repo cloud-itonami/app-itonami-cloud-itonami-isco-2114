@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace flagGeologicalAnomaly {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    anomalyId: {
-      displayName: 'AnomalyId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    anomalyType: {
-      displayName: 'AnomalyType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -28,18 +40,6 @@ export namespace flagGeologicalAnomaly {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    detectedAt: {
-      displayName: 'DetectedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    detectionMethod: {
-      displayName: 'DetectionMethod';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,35 +59,35 @@ export namespace flagGeologicalAnomaly {
       nullable: false;
       type: 'string';
     };
-    locationCoordinates: {
-      displayName: 'LocationCoordinates';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    measurementId: {
-      displayName: 'MeasurementId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    proposalId: {
-      displayName: 'ProposalId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    requiresHazardReview: {
-      displayName: 'RequiresHazardReview';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    severityScore: {
-      displayName: 'SeverityScore';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -104,18 +104,18 @@ export namespace flagGeologicalAnomaly {
   };
 
   /**
-   * Flags a detected geological anomaly as requiring human-in-the-loop hazard review and escalation.
+   * Deterministically register a ISCO-2114 concept node from the official codebook.
    */
   export interface Params {
-    readonly anomalyId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly anomalyType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly detectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly detectionMethod?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -123,15 +123,15 @@ export namespace flagGeologicalAnomaly {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly locationCoordinates: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly measurementId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposalId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requiresHazardReview?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly severityScore: ActionParam.PrimitiveType<'double'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +141,71 @@ export namespace flagGeologicalAnomaly {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Flags a detected geological anomaly as requiring human-in-the-loop hazard review and escalation.
+     * Deterministically register a ISCO-2114 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: flagGeologicalAnomaly.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<flagGeologicalAnomaly.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Flags a detected geological anomaly as requiring human-in-the-loop hazard review and escalation.
+ * Deterministically register a ISCO-2114 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} anomalyId
- * @param {ActionParam.PrimitiveType<"string">} anomalyType
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [detectedAt]
- * @param {ActionParam.PrimitiveType<"string">} [detectionMethod]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} locationCoordinates
- * @param {ActionParam.PrimitiveType<"string">} [measurementId]
- * @param {ActionParam.PrimitiveType<"string">} [proposalId]
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresHazardReview]
- * @param {ActionParam.PrimitiveType<"double">} severityScore
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface flagGeologicalAnomaly extends ActionDefinition<flagGeologicalAnomaly.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'flagGeologicalAnomaly';
-    description: 'Flags a detected geological anomaly as requiring human-in-the-loop hazard review and escalation.';
-    displayName: 'Flag Geological Anomaly';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-2114 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      GeologicalAnomaly: {
+      Isco2114ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: flagGeologicalAnomaly.ParamsDefinition;
-    rid: 'ri.action.flag-geological-anomaly';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'flag-geological-anomaly';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: flagGeologicalAnomaly.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'flagGeologicalAnomaly';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'flag-geological-anomaly';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const flagGeologicalAnomaly: flagGeologicalAnomaly = {
-  apiName: 'flagGeologicalAnomaly',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'flag-geological-anomaly',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

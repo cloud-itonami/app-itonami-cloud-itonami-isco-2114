@@ -8,13 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace approveSurveyProposal {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    analysisType: {
-      displayName: 'AnalysisType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,10 +29,10 @@ export namespace approveSurveyProposal {
       nullable: false;
       type: 'timestamp';
     };
-    decisionId: {
-      displayName: 'DecisionId';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -47,26 +53,32 @@ export namespace approveSurveyProposal {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    mappingRelation: {
+      displayName: 'MappingRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    proposalId: {
-      displayName: 'ProposalId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    proposalTitle: {
-      displayName: 'ProposalTitle';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    proposedPipeline: {
-      displayName: 'ProposedPipeline';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,12 +89,6 @@ export namespace approveSurveyProposal {
       nullable: true;
       type: 'timestamp';
     };
-    urgencyLevel: {
-      displayName: 'UrgencyLevel';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     validationDigest: {
       displayName: 'ValidationDigest';
       multiplicity: false;
@@ -92,14 +98,16 @@ export namespace approveSurveyProposal {
   };
 
   /**
-   * Approves a survey proposal after governor safety review, enabling execution of the proposed analysis pipeline.
+   * Record a verified crosswalk edge from ISCO-2114.
    */
   export interface Params {
-    readonly analysisType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decisionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,17 +115,17 @@ export namespace approveSurveyProposal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly proposalId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposalTitle: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposedPipeline: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly urgencyLevel?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -125,69 +133,70 @@ export namespace approveSurveyProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approves a survey proposal after governor safety review, enabling execution of the proposed analysis pipeline.
+     * Record a verified crosswalk edge from ISCO-2114.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: approveSurveyProposal.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<approveSurveyProposal.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Approves a survey proposal after governor safety review, enabling execution of the proposed analysis pipeline.
+ * Record a verified crosswalk edge from ISCO-2114.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} analysisType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [decisionId]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} proposalId
- * @param {ActionParam.PrimitiveType<"string">} proposalTitle
- * @param {ActionParam.PrimitiveType<"string">} proposedPipeline
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"string">} [urgencyLevel]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface approveSurveyProposal extends ActionDefinition<approveSurveyProposal.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'approveSurveyProposal';
-    description: 'Approves a survey proposal after governor safety review, enabling execution of the proposed analysis pipeline.';
-    displayName: 'Approve Survey Proposal';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-2114.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      SurveyProposal: {
+      Isco2114CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: approveSurveyProposal.ParamsDefinition;
-    rid: 'ri.action.approve-survey-proposal';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'approve-survey-proposal';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: approveSurveyProposal.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'approveSurveyProposal';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'approve-survey-proposal';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const approveSurveyProposal: approveSurveyProposal = {
-  apiName: 'approveSurveyProposal',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'approve-survey-proposal',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

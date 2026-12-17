@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SurveyProposal } from './SurveyProposal.js';
+import type { Isco2114SchemeEntry } from './Isco2114SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SurveyEquipmentRequest {
+export namespace Isco2114Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deploymentSite'
     | 'egressPermitted'
-    | 'equipmentCategory'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFulfilled'
-    | 'proposalId'
-    | 'requestedAt'
-    | 'requestedByProposalId'
-    | 'requestedQuantity'
-    | 'requestId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly supportingProposals: $SingleLinkAccessor<SurveyProposal>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2114SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,21 +52,9 @@ export namespace SurveyEquipmentRequest {
     /**
      *   property status: active
      *
-     *   display name: 'DeploymentSite'
-     */
-    readonly deploymentSite: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EquipmentCategory'
-     */
-    readonly equipmentCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,39 +70,39 @@ export namespace SurveyEquipmentRequest {
     /**
      *   property status: active
      *
-     *   display name: 'IsFulfilled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFulfilled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'ReceiptId'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RequestedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedByProposalId'
+     *   display name: 'RootCid'
      */
-    readonly requestedByProposalId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedQuantity'
+     *   display name: 'SchemeEntryId'
      */
-    readonly requestedQuantity: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'StorageBackend'
      */
-    readonly requestId: $PropType['string'];
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,38 +115,44 @@ export namespace SurveyEquipmentRequest {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SurveyEquipmentRequest, SurveyEquipmentRequest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2114Receipt, Isco2114Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SurveyEquipmentRequest.Props = keyof SurveyEquipmentRequest.Props,
-  > = $Osdk.Instance<SurveyEquipmentRequest, OPTIONS, K>;
+    K extends keyof Isco2114Receipt.Props = keyof Isco2114Receipt.Props,
+  > = $Osdk.Instance<Isco2114Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SurveyEquipmentRequest.Props = keyof SurveyEquipmentRequest.Props,
+    K extends keyof Isco2114Receipt.Props = keyof Isco2114Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SurveyEquipmentRequest extends $ObjectTypeDefinition {
+export interface Isco2114Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SurveyEquipmentRequest';
-  primaryKeyApiName: 'requestId';
+  apiName: 'Isco2114Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SurveyEquipmentRequest.ObjectSet;
-    props: SurveyEquipmentRequest.Props;
-    linksType: SurveyEquipmentRequest.Links;
-    strictProps: SurveyEquipmentRequest.StrictProps;
-    requiredProps: 'requestId';
-    apiName: 'SurveyEquipmentRequest';
-    description: 'A request for specific geological survey equipment or instrumentation allocation, gated by the governor for safety and availability compliance.';
-    displayName: 'Survey Equipment Request';
+    objectSet: Isco2114Receipt.ObjectSet;
+    props: Isco2114Receipt.Props;
+    linksType: Isco2114Receipt.Links;
+    strictProps: Isco2114Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2114Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2114.';
+    displayName: 'ISCO-2114 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,18 +160,24 @@ export interface SurveyEquipmentRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportingProposals: $ObjectMetadata.Link<SurveyProposal, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2114SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'requestId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,21 +187,9 @@ export interface SurveyEquipmentRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeploymentSite'
-       */
-      deploymentSite: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EquipmentCategory'
-       */
-      equipmentCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,39 +205,39 @@ export interface SurveyEquipmentRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFulfilled'
+       *   display name: 'OntologyVerificationState'
        */
-      isFulfilled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'ReceiptId'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedByProposalId'
+       *   display name: 'RootCid'
        */
-      requestedByProposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedQuantity'
+       *   display name: 'SchemeEntryId'
        */
-      requestedQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'StorageBackend'
        */
-      requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,22 +250,28 @@ export interface SurveyEquipmentRequest extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SurveyEquipmentRequest';
+    rid: 'ri.Isco2114Receipt';
     status: 'ACTIVE';
-    titleProperty: 'requestId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SurveyEquipmentRequest = {
+export const Isco2114Receipt = {
   type: 'object',
-  apiName: 'SurveyEquipmentRequest',
+  apiName: 'Isco2114Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'requestId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SurveyEquipmentRequest',
+    rid: 'ri.Isco2114Receipt',
   },
-} satisfies SurveyEquipmentRequest & { internalDoNotUseMetadata: { rid: string } } as SurveyEquipmentRequest;
+} satisfies Isco2114Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2114Receipt;

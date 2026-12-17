@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SurveyProposal } from './SurveyProposal.js';
-import type { PhysicalMeasurement } from './PhysicalMeasurement.js';
+import type { Isco2114SchemeEntry } from './Isco2114SchemeEntry.js';
+import type { Isco2114CrosswalkEdge } from './Isco2114CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,60 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GeologicalAnomaly {
+export namespace Isco2114ConceptNode {
   export type PropertyKeys =
-    | 'anomalyId'
-    | 'anomalyType'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'detectedAt'
-    | 'detectionMethod'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'locationCoordinates'
-    | 'measurementId'
-    | 'proposalId'
-    | 'requiresHazardReview'
-    | 'severityScore'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly supportingMeasurements: $SingleLinkAccessor<PhysicalMeasurement>;
-    readonly triggeringProposals: $SingleLinkAccessor<SurveyProposal>;
+    readonly crosswalkEdges: Isco2114CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2114SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnomalyId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly anomalyId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AnomalyType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly anomalyType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DetectedAt'
-     */
-    readonly detectedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DetectionMethod'
-     */
-    readonly detectionMethod: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,33 +91,33 @@ export namespace GeologicalAnomaly {
     /**
      *   property status: active
      *
-     *   display name: 'LocationCoordinates'
+     *   display name: 'HierarchyDepth'
      */
-    readonly locationCoordinates: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measurementId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHazardReview'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresHazardReview: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityScore'
+     *   display name: 'SchemeEntryId'
      */
-    readonly severityScore: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -133,35 +133,35 @@ export namespace GeologicalAnomaly {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GeologicalAnomaly, GeologicalAnomaly.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2114ConceptNode, Isco2114ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GeologicalAnomaly.Props = keyof GeologicalAnomaly.Props,
-  > = $Osdk.Instance<GeologicalAnomaly, OPTIONS, K>;
+    K extends keyof Isco2114ConceptNode.Props = keyof Isco2114ConceptNode.Props,
+  > = $Osdk.Instance<Isco2114ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GeologicalAnomaly.Props = keyof GeologicalAnomaly.Props,
+    K extends keyof Isco2114ConceptNode.Props = keyof Isco2114ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GeologicalAnomaly extends $ObjectTypeDefinition {
+export interface Isco2114ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GeologicalAnomaly';
-  primaryKeyApiName: 'anomalyId';
+  apiName: 'Isco2114ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GeologicalAnomaly.ObjectSet;
-    props: GeologicalAnomaly.Props;
-    linksType: GeologicalAnomaly.Links;
-    strictProps: GeologicalAnomaly.StrictProps;
-    requiredProps: 'anomalyId';
-    apiName: 'GeologicalAnomaly';
-    description: 'A detected deviation from expected geological patterns or physical measurements that requires human review and potential hazard assessment.';
-    displayName: 'Geological Anomaly';
+    objectSet: Isco2114ConceptNode.ObjectSet;
+    props: Isco2114ConceptNode.Props;
+    linksType: Isco2114ConceptNode.Links;
+    strictProps: Isco2114ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco2114ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-2114 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -169,49 +169,49 @@ export interface GeologicalAnomaly extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportingMeasurements: $ObjectMetadata.Link<PhysicalMeasurement, false>;
-      triggeringProposals: $ObjectMetadata.Link<SurveyProposal, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco2114CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2114SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'anomalyId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnomalyId'
+       *   display name: 'CanonicalLabel'
        */
-      anomalyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AnomalyType'
+       *   display name: 'CanonicalTargetId'
        */
-      anomalyType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DetectedAt'
-       */
-      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DetectionMethod'
-       */
-      detectionMethod: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,33 +233,33 @@ export interface GeologicalAnomaly extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LocationCoordinates'
+       *   display name: 'HierarchyDepth'
        */
-      locationCoordinates: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementId'
+       *   display name: 'OntologyVerificationState'
        */
-      measurementId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'ParentConceptCode'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHazardReview'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresHazardReview: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityScore'
+       *   display name: 'SchemeEntryId'
        */
-      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -273,21 +273,21 @@ export interface GeologicalAnomaly extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GeologicalAnomaly';
+    rid: 'ri.Isco2114ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'anomalyId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GeologicalAnomaly = {
+export const Isco2114ConceptNode = {
   type: 'object',
-  apiName: 'GeologicalAnomaly',
+  apiName: 'Isco2114ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'anomalyId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GeologicalAnomaly',
+    rid: 'ri.Isco2114ConceptNode',
   },
-} satisfies GeologicalAnomaly & { internalDoNotUseMetadata: { rid: string } } as GeologicalAnomaly;
+} satisfies Isco2114ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco2114ConceptNode;
