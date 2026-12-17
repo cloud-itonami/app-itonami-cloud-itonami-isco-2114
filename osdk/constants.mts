@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-2114" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-211-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.geologysurveysupport" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco2114" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco2114" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ISCO-2114 Geology Survey Support Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for autonomous geology and geophysics survey operations where an advisor proposes analysis pipelines, report drafts, and equipment requests under a governor-gated actor ensuring geol" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/geology-survey-support-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-2114 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-2114: cloud-itonami-isco-2114" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco2114ToRepositoryAnchor",
+    "fromObject": "Isco2114SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco2114ToCanonicalParent",
+    "fromObject": "Isco2114SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-2114-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "SurveyProposal": "proposalId",
-  "GeologicalAnomaly": "anomalyId",
-  "SurveyEquipmentRequest": "requestId",
-  "FieldReportDraft": "reportId",
-  "GovernorDecision": "decisionId",
-  "PhysicalMeasurement": "measurementId"
+  "Isco2114SchemeEntry": "schemeEntryId",
+  "Isco2114ConceptNode": "conceptNodeId",
+  "Isco2114CrosswalkEdge": "crosswalkEdgeId",
+  "Isco2114Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "approve-survey-proposal": {
-    "objectType": "SurveyProposal",
-    "primaryKey": "proposalId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco2114SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "flag-geological-anomaly": {
-    "objectType": "GeologicalAnomaly",
-    "primaryKey": "anomalyId"
+  "register-concept-node": {
+    "objectType": "Isco2114ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "fulfill-equipment-request": {
-    "objectType": "SurveyEquipmentRequest",
-    "primaryKey": "requestId"
-  },
-  "submit-report-for-review": {
-    "objectType": "FieldReportDraft",
-    "primaryKey": "reportId"
-  },
-  "escalate-safety-critical-decision": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "decisionId"
-  },
-  "verify-measurement-calibration": {
-    "objectType": "PhysicalMeasurement",
-    "primaryKey": "measurementId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco2114CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GeologicalAnomaly } from './GeologicalAnomaly.js';
-import type { SurveyEquipmentRequest } from './SurveyEquipmentRequest.js';
-import type { FieldReportDraft } from './FieldReportDraft.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isco2114ConceptNode } from './Isco2114ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SurveyProposal {
+export namespace Isco2114CrosswalkEdge {
   export type PropertyKeys =
-    | 'analysisType'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'proposalId'
-    | 'proposalTitle'
-    | 'proposedPipeline'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'urgencyLevel'
     | 'validationDigest';
 
   export interface Links {
-    readonly anomaliesDetected: GeologicalAnomaly.ObjectSet;
-    readonly equipmentRequests: SurveyEquipmentRequest.ObjectSet;
-    readonly governingDecisions: $SingleLinkAccessor<GovernorDecision>;
-    readonly reportDrafts: FieldReportDraft.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2114ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnalysisType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly analysisType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +58,9 @@ export namespace SurveyProposal {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionId: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace SurveyProposal {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'MappingRelation'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalTitle'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposalTitle: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedPipeline'
+     *   display name: 'TargetConceptCode'
      */
-    readonly proposedPipeline: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,47 +118,41 @@ export namespace SurveyProposal {
     /**
      *   property status: active
      *
-     *   display name: 'UrgencyLevel'
-     */
-    readonly urgencyLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SurveyProposal, SurveyProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2114CrosswalkEdge, Isco2114CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SurveyProposal.Props = keyof SurveyProposal.Props,
-  > = $Osdk.Instance<SurveyProposal, OPTIONS, K>;
+    K extends keyof Isco2114CrosswalkEdge.Props = keyof Isco2114CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2114CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SurveyProposal.Props = keyof SurveyProposal.Props,
+    K extends keyof Isco2114CrosswalkEdge.Props = keyof Isco2114CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SurveyProposal extends $ObjectTypeDefinition {
+export interface Isco2114CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SurveyProposal';
-  primaryKeyApiName: 'proposalId';
+  apiName: 'Isco2114CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SurveyProposal.ObjectSet;
-    props: SurveyProposal.Props;
-    linksType: SurveyProposal.Links;
-    strictProps: SurveyProposal.StrictProps;
-    requiredProps: 'proposalId';
-    apiName: 'SurveyProposal';
-    description: 'An autonomous proposal generated by the survey advisor for a specific geological or geophysical analysis task, including data pipelines, report drafting, or anomaly flagging.';
-    displayName: 'Survey Proposal';
+    objectSet: Isco2114CrosswalkEdge.ObjectSet;
+    props: Isco2114CrosswalkEdge.Props;
+    linksType: Isco2114CrosswalkEdge.Links;
+    strictProps: Isco2114CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2114CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2114 concepts to external registries.';
+    displayName: 'ISCO-2114 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,27 +160,30 @@ export interface SurveyProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      anomaliesDetected: $ObjectMetadata.Link<GeologicalAnomaly, true>;
-      equipmentRequests: $ObjectMetadata.Link<SurveyEquipmentRequest, true>;
-      governingDecisions: $ObjectMetadata.Link<GovernorDecision, false>;
-      reportDrafts: $ObjectMetadata.Link<FieldReportDraft, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco2114ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnalysisType'
+       *   display name: 'CanonicalTargetId'
        */
-      analysisType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +193,9 @@ export interface SurveyProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +217,33 @@ export interface SurveyProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'MappingRelation'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalTitle'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposalTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedPipeline'
+       *   display name: 'TargetConceptCode'
        */
-      proposedPipeline: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,31 +253,25 @@ export interface SurveyProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UrgencyLevel'
-       */
-      urgencyLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SurveyProposal';
+    rid: 'ri.Isco2114CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SurveyProposal = {
+export const Isco2114CrosswalkEdge = {
   type: 'object',
-  apiName: 'SurveyProposal',
+  apiName: 'Isco2114CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SurveyProposal',
+    rid: 'ri.Isco2114CrosswalkEdge',
   },
-} satisfies SurveyProposal & { internalDoNotUseMetadata: { rid: string } } as SurveyProposal;
+} satisfies Isco2114CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2114CrosswalkEdge;
